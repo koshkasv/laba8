@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра «Угадай число» — лабораторная работа № 8</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1 id="page-title">Игра «Угадай число»</h1>
+            <p class="intro" id="intro-text">На этой странице можно сыграть в игру, оставить заявку на обратный звонок или подписаться на новости.</p>
+        </header>
+
+        <section class="card game-card" id="game-card">
+            <h2>Игра «Угадай число»</h2>
+            <p>Я загадаю число от 1 до 10. У тебя будет пять попыток, чтобы его угадать.</p>
+            <button type="button" id="start-game">Начать игру</button>
+        </section>
+
+        <section class="card">
+            <h2>Форма заказа обратного звонка</h2>
+            <p>Заполни форму, и мы свяжемся с тобой.</p>
+            <form id="callback-form">
+                <div class="field">
+                    <label for="callback-name">Имя</label>
+                    <input id="callback-name" name="name" type="text" placeholder="Например, Анна"
+                           required minlength="2" maxlength="40" pattern="[А-Яа-яЁёA-Za-z\s-]+"
+                           title="Введите имя: минимум 2 буквы, можно использовать пробел и дефис.">
+                </div>
+                <div class="field">
+                    <label for="callback-phone">Номер телефона</label>
+                    <input id="callback-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00"
+                           required pattern="\+?[0-9\s()\-]{10,20}"
+                           title="Введите номер телефона, используя цифры, пробелы, скобки и знак +.">
+                </div>
+                <div class="field">
+                    <label for="callback-email">Электронная почта</label>
+                    <input id="callback-email" name="email" type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="field">
+                    <label for="callback-time">Удобное время для звонка</label>
+                    <input id="callback-time" name="time" type="time" required>
+                </div>
+                <button type="submit">Заказать звонок</button>
+            </form>
+            <p class="form-result" id="callback-result" aria-live="polite"></p>
+        </section>
+
+        <section class="card">
+            <h2>Подписка на новости</h2>
+            <p>Вторая форма. Все проверки её полей выполняются с помощью JavaScript.</p>
+            <form id="subscribe-form" novalidate>
+                <div class="field">
+                    <label for="subscribe-name">Имя</label>
+                    <input id="subscribe-name" name="name" type="text" placeholder="Ваше имя">
+                    <small class="error" id="name-error"></small>
+                </div>
+                <div class="field">
+                    <label for="subscribe-email">Электронная почта</label>
+                    <input id="subscribe-email" name="email" type="email" placeholder="name@example.com">
+                    <small class="error" id="email-error"></small>
+                </div>
+                <div class="field">
+                    <label for="subscribe-age">Возраст</label>
+                    <input id="subscribe-age" name="age" type="number" placeholder="18" min="1" max="120">
+                    <small class="error" id="age-error"></small>
+                </div>
+                <button type="submit">Подписаться</button>
+            </form>
+            <div class="form-result" id="subscribe-result" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+            <h2>Изменение оформления с помощью JavaScript</h2>
+            <p>Нажми на кнопки, чтобы увидеть изменения стилей элементов страницы.</p>
+            <div class="button-row">
+                <button type="button" class="secondary" id="change-title">Изменить цвет заголовка</button>
+                <button type="button" class="secondary" id="highlight-intro">Выделить описание</button>
+            </div>
+        </section>
+        <footer>Лабораторная работа № 8. Адаптивная вёрстка и медиа-запросы CSS.</footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

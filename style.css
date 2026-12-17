@@ -1,0 +1,308 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 24px;
+    font-family: Arial, sans-serif;
+    color: #243047;
+    background: linear-gradient(135deg, #e8f0ff, #f8eaff);
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.page-header,
+footer {
+    grid-column: 1 / -1;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    color: #3657a7;
+}
+
+h2 {
+    margin-top: 0;
+    color: #3657a7;
+    font-size: 23px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.intro {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.highlighted {
+    background: #fff1bd;
+    box-shadow: 0 0 0 2px #e6b94c;
+}
+
+.card {
+    min-width: 0;
+    margin: 0;
+    padding: 28px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(36, 48, 71, 0.09);
+}
+
+.game-card {
+    text-align: center;
+}
+
+.field {
+    margin: 16px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #c8d0df;
+    border-radius: 7px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus {
+    outline: 2px solid #9db5f3;
+    border-color: #5275c7;
+}
+
+button {
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #4568b5;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #304f96;
+}
+
+button:focus-visible {
+    outline: 3px solid #9db5f3;
+    outline-offset: 3px;
+}
+
+.secondary {
+    background: #68758d;
+}
+
+.secondary:hover {
+    background: #4b586f;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.error {
+    display: block;
+    min-height: 16px;
+    margin-top: 5px;
+    color: #c62828;
+}
+
+.form-result {
+    margin-bottom: 0;
+    color: #246b43;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.error-result {
+    color: #c62828;
+}
+
+footer {
+    padding: 8px 0 4px;
+    color: #667085;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Большие экраны: от 1200 px */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1160px;
+    }
+
+    .card {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+}
+
+/* Планшеты и небольшие ноутбуки: 992–1199 px */
+@media (min-width: 992px) and (max-width: 1199px) {
+    body {
+        padding: 32px 24px;
+    }
+
+    .container {
+        max-width: 940px;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 33px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+}
+
+/* Мобильные устройства по диапазону задания: 768–991 px */
+@media (min-width: 768px) and (max-width: 991px) {
+    body {
+        padding: 28px 22px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-width: 720px;
+        gap: 20px;
+    }
+
+    .page-header,
+    footer {
+        grid-column: 1;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p,
+    label,
+    input,
+    button {
+        font-size: 17px;
+    }
+
+    .card {
+        padding: 26px;
+    }
+
+    input {
+        min-height: 48px;
+    }
+
+    button {
+        min-height: 48px;
+        padding: 12px 20px;
+    }
+}
+
+/* Дополнительная поддержка узких экранов менее 768 px */
+@media (max-width: 767px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 16px;
+    }
+
+    .page-header,
+    footer {
+        grid-column: 1;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p,
+    label,
+    input,
+    button {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    input {
+        min-height: 46px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row button,
+    .card form button,
+    .game-card button {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
